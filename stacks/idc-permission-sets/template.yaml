@@ -69,6 +69,7 @@ Resources:
       SessionDuration: PT4H
       ManagedPolicies:
         - arn:aws:iam::aws:policy/ReadOnlyAccess
+        - arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy
 
   AWSServiceCatalogEndUserAccess:
     Type: AWS::SSO::PermissionSet
