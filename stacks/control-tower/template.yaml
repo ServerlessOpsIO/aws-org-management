@@ -11,6 +11,12 @@ Parameters:
   SecurityOuId:
     Type: String
     Description: ID of Security OU
+  LzLoggingBucketRetentionDays:
+    Type: Number
+    Description: Number of days to retain logs in the logging bucket
+  LzAccessLoggingBucketRetentionDays:
+    Type: Number
+    Description: Number of days to retain logs in the access logging bucket
 
 Resources:
   AuditAccount:
@@ -46,7 +52,13 @@ Resources:
         backup:
           enabled: false
         centralizedLogging:
-          enabled: false
+          enabled: true
+          accountId: !Ref LogArchiveAccount
+          configurations:
+            loggingBucket:
+              retentionDays: !Ref LzLoggingBucketRetentionDays
+            accessLoggingBucket:
+              retentionDays: !Ref LzAccessLoggingBucketRetentionDays
         config:
           enabled: true
           accountId: !Ref AuditAccount

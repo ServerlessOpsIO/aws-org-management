@@ -9,6 +9,12 @@ Parameters:
   ControlTowerLzRegions:
     Type: String
     Description: List of regions for Control Tower Landing Zone
+  ControlTowerLzLoggingBucketRetentionDays:
+    Type: Number
+    Description: Number of days to retain logs in the logging bucket
+  ControlTowerLzAccessLoggingBucketRetentionDays:
+    Type: Number
+    Description: Number of days to retain logs in the access logging bucket
 
 Resources:
   OrganizationStack:
@@ -31,6 +37,8 @@ Resources:
         LzVersion: !Ref ControlTowerLzVersion
         LzRegions: !Ref ControlTowerLzRegions
         SecurityOuId: !GetAtt OuStack.Outputs.SecurityOuId
+        LzLoggingBucketRetentionDays: !Ref ControlTowerLzLoggingBucketRetentionDays
+        LzAccessLoggingBucketRetentionDays: !Ref ControlTowerLzAccessLoggingBucketRetentionDays
 
   IdcStack:
     Type: AWS::Serverless::Application

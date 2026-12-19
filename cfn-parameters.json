@@ -1,4 +1,6 @@
 {
   "ControlTowerLzVersion": "4.0",
-  "ControlTowerLzRegions": "us-east-1,us-east-2,us-west-1,us-west-2"
+  "ControlTowerLzRegions": "us-east-1,us-east-2,us-west-1,us-west-2",
+  "ControlTowerLzLoggingBucketRetentionDays": 365,
+  "ControlTowerLzAccessLoggingBucketRetentionDays": 365
 }
