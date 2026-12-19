@@ -53,12 +53,12 @@ Resources:
           enabled: false
         centralizedLogging:
           enabled: false
-          #accountId: !Ref LogArchiveAccount
-          #configurations:
-          #  loggingBucket:
-          #    retentionDays: !Ref LzLoggingBucketRetentionDays
-          #  accessLoggingBucket:
-          #    retentionDays: !Ref LzAccessLoggingBucketRetentionDays
+          accountId: !Ref LogArchiveAccount
+          configurations:
+            loggingBucket:
+              retentionDays: !Ref LzLoggingBucketRetentionDays
+            accessLoggingBucket:
+              retentionDays: !Ref LzAccessLoggingBucketRetentionDays
         config:
           enabled: true
           accountId: !Ref AuditAccount
