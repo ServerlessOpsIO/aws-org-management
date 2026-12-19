@@ -52,7 +52,7 @@ Resources:
         backup:
           enabled: false
         centralizedLogging:
-          enabled: false
+          enabled: true
           accountId: !Ref LogArchiveAccount
           configurations:
             loggingBucket:
