@@ -23,6 +23,16 @@ Resources:
       ParentIds:
         - !Ref SecurityOuId
 
+  LogArchiveAccount:
+    Type: AWS::Organizations::Account
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AccountName: Logging
+      Email: admin+aws-logging@serverlessops.io
+      ParentIds:
+        - !Ref SecurityOuId
+
   LandingZone:
     Type: AWS::ControlTower::LandingZone
     DeletionPolicy: Retain
